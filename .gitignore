@@ -1,0 +1,19 @@
+# Maven build outputs
+**/target/
+*.war
+*.ear
+*.class
+
+# Sensitive configuration (contains AI API key)
+CinemaManagement/src/main/webapp/WEB-INF/chatbot.properties
+
+# IDE & OS files
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+*.pyc

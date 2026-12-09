@@ -1,0 +1,13 @@
+# ===================== CẤU HÌNH CHATBOT AI =====================
+# Sao chép file này thành chatbot.properties (cùng thư mục WEB-INF) rồi điền key.
+# Để key trống: chatbot vẫn chạy nhưng chỉ trả lời theo từ khóa, không có AI.
+ai.base.url=https://api.nhubcode.io.vn/v1
+ai.api.key=
+# Tên model do nhà cung cấp đặt. Có thể ghi nhiều tên cách nhau dấu phẩy để thử lần lượt.
+ai.model=claude-sonet-5.5-high
+
+# Kiểu API: auto (tự dò) | anthropic (đường dẫn /messages) | openai (đường dẫn /chat/completions)
+ai.style=auto
+
+# true: khi AI lỗi, lý do hiện ngay trong khung chat (chỉ khi mở trên chính máy chạy server).
+ai.debug=false

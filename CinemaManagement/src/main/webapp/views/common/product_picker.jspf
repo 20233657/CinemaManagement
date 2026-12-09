@@ -1,0 +1,63 @@
+<%-- Chọn bắp nước & quà lưu niệm. Cần: ${products} (Map loại -> danh sách) và ${pickerForm} (id của <form>). --%>
+<c:if test="${not empty products}">
+<div class="shop-box">
+  <h3 class="panel-title" style="border-top:none;margin-top:0;padding-top:0;">🍿 Bắp nước &amp; quà lưu niệm</h3>
+  <div class="shop-tabs">
+    <c:forEach var="e" items="${products}" varStatus="st">
+      <button type="button" class="shop-tab ${st.first ? 'active' : ''}" onclick="showShopTab('${e.key}', this)">${e.value[0].categoryText}</button>
+    </c:forEach>
+  </div>
+  <c:forEach var="e" items="${products}" varStatus="st">
+    <div class="shop-grid" id="shop-${e.key}" style="${st.first ? '' : 'display:none;'}">
+      <c:forEach var="p" items="${e.value}">
+        <div class="shop-item ${p.soldOut ? 'soldout' : ''}">
+          <img src="<c:url value='${p.image}'/>" alt="">
+          <div class="shop-name"><c:out value="${p.name}" /></div>
+          <div class="shop-desc"><c:out value="${p.description}" /></div>
+          <div class="shop-price"><fmt:formatNumber value="${p.price}" type="number" /> đ</div>
+          <c:choose>
+            <c:when test="${p.soldOut}"><div class="shop-low">Hết hàng</div></c:when>
+            <c:otherwise>
+              <c:if test="${p.stock != null and p.stock <= 5}"><div class="shop-low">Chỉ còn ${p.stock}</div></c:if>
+              <div class="qty-box">
+                <button type="button" onclick="changeQty(this, -1)">&minus;</button>
+                <input type="text" class="qty-input" name="qty_${p.productId}" form="${pickerForm}" value="0" readonly
+                       data-price="${p.price}" data-name="<c:out value='${p.name}' />" data-max="${p.maxQty}">
+                <button type="button" onclick="changeQty(this, 1)">+</button>
+              </div>
+            </c:otherwise>
+          </c:choose>
+        </div>
+      </c:forEach>
+    </div>
+  </c:forEach>
+</div>
+<script>
+function showShopTab(cat, btn) {
+  document.querySelectorAll('.shop-grid').forEach(g => g.style.display = 'none');
+  document.getElementById('shop-' + cat).style.display = 'grid';
+  document.querySelectorAll('.shop-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function changeQty(btn, delta) {
+  const input = btn.parentNode.querySelector('.qty-input');
+  let v = (parseInt(input.value) || 0) + delta;
+  v = Math.max(0, Math.min(parseInt(input.dataset.max), v));
+  input.value = v;
+  if (typeof render === 'function') render();
+}
+function shopTotal() {
+  let t = 0;
+  document.querySelectorAll('.qty-input').forEach(i => { t += (parseInt(i.value) || 0) * parseFloat(i.dataset.price); });
+  return t;
+}
+function shopSummary() {
+  const parts = [];
+  document.querySelectorAll('.qty-input').forEach(i => {
+    const q = parseInt(i.value) || 0;
+    if (q > 0) parts.push(q + ' x ' + i.dataset.name);
+  });
+  return parts.length ? parts.join(', ') : 'Không';
+}
+</script>
+</c:if>

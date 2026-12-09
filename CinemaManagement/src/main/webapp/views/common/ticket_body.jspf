@@ -1,0 +1,124 @@
+<%-- Nội dung hóa đơn + vé. Chỉ dùng table + style inline để cả trình duyệt lẫn Word đều hiển thị đúng. --%>
+<c:if test="${booking.status == 'CANCELLED'}">
+  <p style="font-family:Arial,sans-serif;font-size:16px;font-weight:bold;color:#c00;text-align:center;border:2px solid #c00;padding:8px;">ĐƠN NÀY ĐÃ BỊ HỦY - VÉ KHÔNG CÒN GIÁ TRỊ<c:if test="${not empty booking.cancelReason}"><br><span style="font-size:12px;font-weight:normal;">Lý do: <c:out value="${booking.cancelReason}" /></span></c:if></p>
+</c:if>
+
+<%-- ================= HÓA ĐƠN ================= --%>
+<table width="680" cellpadding="6" cellspacing="0" style="width:680px;border:1px solid #333;font-family:Arial,sans-serif;font-size:13px;margin:0 auto;">
+  <tr>
+    <td colspan="2" align="center" style="border-bottom:2px solid #333;">
+      <div style="font-size:20px;font-weight:bold;color:#c0150c;"><c:out value="${booking.cinemaName}" /></div>
+      <div><c:out value="${booking.cinemaAddress}" /></div>
+      <div>Hotline: <c:out value="${booking.cinemaHotline}" /></div>
+      <div style="font-size:17px;font-weight:bold;margin-top:8px;">HÓA ĐƠN BÁN VÉ</div>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">Mã đơn: <b>${booking.ticketCode}</b></td>
+    <td width="50%">Ngày giờ: <b>${booking.bookingDateText}</b></td>
+  </tr>
+  <tr>
+    <td>Hình thức: ${booking.channelText}</td>
+    <td>Thu ngân: <c:out value="${empty booking.staffName ? '-' : booking.staffName}" /></td>
+  </tr>
+  <tr>
+    <td>Khách hàng: <b><c:out value="${booking.customerName}" /></b></td>
+    <td>SĐT: <c:out value="${empty booking.customerPhone ? '-' : booking.customerPhone}" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="border-bottom:1px solid #333;">
+      Tài khoản thành viên:
+      <c:choose>
+        <c:when test="${booking.guestWithoutAccount}"><b>Không có tài khoản (khách vãng lai)</b></c:when>
+        <c:otherwise><b><c:out value="${booking.customerUsername}" /></b> &nbsp;(vé đã được lưu trong mục "Vé của tôi")</c:otherwise>
+      </c:choose>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <table width="100%" cellpadding="4" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:13px;">
+        <tr style="background:#eeeeee;">
+          <td style="border:1px solid #999;"><b>Phim / Suất chiếu</b></td>
+          <td style="border:1px solid #999;" align="center"><b>Phòng</b></td>
+          <td style="border:1px solid #999;" align="center"><b>Ghế</b></td>
+          <td style="border:1px solid #999;" align="right"><b>Đơn giá</b></td>
+        </tr>
+        <c:forEach var="s" items="${booking.seats}">
+          <tr>
+            <td style="border:1px solid #999;"><c:out value="${booking.movieTitle}" /><br>${booking.showDateText} - ${booking.startTimeText}</td>
+            <td style="border:1px solid #999;" align="center"><c:out value="${booking.roomName}" /> (${booking.roomType})</td>
+            <td style="border:1px solid #999;" align="center"><b>${s.seatCode}</b> (${s.seatType})</td>
+            <td style="border:1px solid #999;" align="right"><fmt:formatNumber value="${s.price}" type="number" /> đ</td>
+          </tr>
+        </c:forEach>
+        <c:forEach var="it" items="${booking.items}">
+          <tr>
+            <td colspan="3" style="border:1px solid #999;"><c:out value="${it.name}" /> &nbsp;x ${it.quantity} &nbsp;(<fmt:formatNumber value="${it.unitPrice}" type="number" /> đ)</td>
+            <td align="right" style="border:1px solid #999;"><fmt:formatNumber value="${it.lineTotal}" type="number" /> đ</td>
+          </tr>
+        </c:forEach>
+        <c:if test="${booking.hasItems}">
+          <tr>
+            <td colspan="3" align="right" style="border:1px solid #999;">Tiền vé (${fn:length(booking.seats)} ghế)</td>
+            <td align="right" style="border:1px solid #999;"><fmt:formatNumber value="${booking.seatsTotal}" type="number" /> đ</td>
+          </tr>
+          <tr>
+            <td colspan="3" align="right" style="border:1px solid #999;">Bắp nước &amp; quà lưu niệm</td>
+            <td align="right" style="border:1px solid #999;"><fmt:formatNumber value="${booking.itemsTotal}" type="number" /> đ</td>
+          </tr>
+        </c:if>
+        <tr>
+          <td colspan="3" align="right" style="border:1px solid #999;"><b>TỔNG CỘNG</b></td>
+          <td align="right" style="border:1px solid #999;font-size:15px;"><b><fmt:formatNumber value="${booking.totalAmount}" type="number" /> đ</b></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">Thanh toán: <b>${booking.paymentText}</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center" style="font-style:italic;">Cảm ơn quý khách - Hẹn gặp lại!<br>Vé đã mua không được đổi hoặc hoàn tiền sau khi suất chiếu bắt đầu.<c:if test="${booking.hasItems}"><br>Xuất trình vé tại quầy bắp nước để nhận hàng.</c:if></td>
+  </tr>
+</table>
+
+<%-- ================= VÉ (mỗi ghế 1 vé) ================= --%>
+<c:forEach var="s" items="${booking.seats}">
+  <p style="margin:0;page-break-before:always;">&nbsp;</p>
+  <table width="680" cellpadding="8" cellspacing="0" style="width:680px;border:2px dashed #333;font-family:Arial,sans-serif;font-size:13px;margin:0 auto 12px;">
+    <tr>
+      <td colspan="2" align="center" style="background:#c0150c;color:#ffffff;">
+        <span style="font-size:18px;font-weight:bold;"><c:out value="${booking.cinemaName}" /></span><br>
+        <span style="font-size:11px;">VÉ XEM PHIM</span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center" style="font-size:22px;font-weight:bold;"><c:out value="${booking.movieTitle}" /></td>
+    </tr>
+    <tr>
+      <td width="60%">
+        Phòng chiếu: <b><c:out value="${booking.roomName}" /> (${booking.roomType})</b><br>
+        Ngày chiếu: <b>${booking.showDateText}</b><br>
+        Giờ chiếu: <b style="font-size:16px;">${booking.startTimeText}</b><br>
+        Giá vé: <b><fmt:formatNumber value="${s.price}" type="number" /> đ</b>
+      </td>
+      <td width="40%" align="center" style="border-left:1px solid #999;">
+        GHẾ<br>
+        <span style="font-size:36px;font-weight:bold;color:#c0150c;">${s.seatCode}</span><br>
+        <span style="font-size:11px;">${s.seatType}<c:if test="${s.seatType == 'COUPLE'}"> (2 người)</c:if></span><br><br>
+        ${qr[s.seatCode]}
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" style="border-top:1px solid #999;font-size:12px;">
+        Khách: <b><c:out value="${booking.customerName}" /></b>
+        <c:if test="${not booking.guestWithoutAccount}"> &nbsp;|&nbsp; Tài khoản: <b><c:out value="${booking.customerUsername}" /></b></c:if>
+        <br>Mã vé: <b style="font-family:Courier New,monospace;font-size:15px;letter-spacing:1px;">${booking.ticketCode}-${s.seatCode}</b>
+        &nbsp;|&nbsp; Mua lúc: ${booking.bookingDateText}
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center" style="font-size:11px;color:#555;">Vui lòng xuất trình vé khi vào phòng chiếu và giữ vé đến hết suất chiếu.</td>
+    </tr>
+  </table>
+</c:forEach>

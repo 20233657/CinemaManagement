@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="Cinema auditorium">
+  <defs>
+    <linearGradient id="wall" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#10151f"/>
+      <stop offset=".58" stop-color="#171118"/>
+      <stop offset="1" stop-color="#321016"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" x2="1">
+      <stop offset="0" stop-color="#f6ead2"/>
+      <stop offset=".55" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f0d9a4"/>
+    </linearGradient>
+    <radialGradient id="beam" cx=".5" cy=".15" r=".9">
+      <stop offset="0" stop-color="#ffe7a5" stop-opacity=".34"/>
+      <stop offset=".52" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="620" fill="url(#wall)"/>
+  <rect width="900" height="620" fill="url(#beam)"/>
+  <path d="M102 72h696l-46 255H148Z" fill="#0b0d12" stroke="#8f6534" stroke-width="6"/>
+  <path d="M146 106h608l-31 185H177Z" fill="url(#screen)"/>
+  <path d="M172 334h556l90 286H82Z" fill="#11141a"/>
+  <g fill="#e71a0f">
+    <path d="M124 442c43-18 90-18 133 0v62H124Z"/>
+    <path d="M278 422c50-21 104-21 154 0v82H278Z"/>
+    <path d="M470 422c50-21 104-21 154 0v82H470Z"/>
+    <path d="M643 442c43-18 90-18 133 0v62H643Z"/>
+  </g>
+  <g fill="#8f1211">
+    <path d="M92 520c70-28 146-28 216 0v100H92Z"/>
+    <path d="M342 498c70-28 146-28 216 0v122H342Z"/>
+    <path d="M592 520c70-28 146-28 216 0v100H592Z"/>
+  </g>
+  <g fill="#05070b" opacity=".8">
+    <rect x="124" y="493" width="133" height="18" rx="9"/>
+    <rect x="278" y="493" width="154" height="18" rx="9"/>
+    <rect x="470" y="493" width="154" height="18" rx="9"/>
+    <rect x="643" y="493" width="133" height="18" rx="9"/>
+    <rect x="92" y="596" width="216" height="24" rx="12"/>
+    <rect x="342" y="596" width="216" height="24" rx="12"/>
+    <rect x="592" y="596" width="216" height="24" rx="12"/>
+  </g>
+  <g stroke="#f0bf56" stroke-width="4" stroke-linecap="round" opacity=".72">
+    <path d="M122 354h656"/>
+    <path d="M158 378h584"/>
+    <path d="M197 402h506"/>
+  </g>
+</svg>

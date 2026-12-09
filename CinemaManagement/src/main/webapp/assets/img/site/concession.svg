@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="Cinema concession counter">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#221723"/>
+      <stop offset=".54" stop-color="#131722"/>
+      <stop offset="1" stop-color="#361018"/>
+    </linearGradient>
+    <linearGradient id="counter" x1="0" x2="1">
+      <stop offset="0" stop-color="#181c25"/>
+      <stop offset=".5" stop-color="#24222a"/>
+      <stop offset="1" stop-color="#181c25"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx=".5" cy=".12" r=".78">
+      <stop offset="0" stop-color="#ffda77" stop-opacity=".5"/>
+      <stop offset=".45" stop-color="#e71a0f" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="620" fill="url(#bg)"/>
+  <rect width="900" height="620" fill="url(#lamp)"/>
+  <g opacity=".9">
+    <path d="M116 96h668v180H116Z" fill="#10141d" stroke="#52313a" stroke-width="5"/>
+    <path d="M154 130h156v100H154Z" fill="#e71a0f"/>
+    <path d="M372 130h156v100H372Z" fill="#e4b654"/>
+    <path d="M590 130h156v100H590Z" fill="#e71a0f"/>
+    <path d="M154 248h592" stroke="#e4b654" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <path d="M86 380h728v200H86Z" fill="url(#counter)"/>
+  <path d="M54 348h792v66H54Z" fill="#e71a0f"/>
+  <path d="M54 408h792v18H54Z" fill="#8f1211"/>
+  <g>
+    <path d="M178 290h118l22 168H156Z" fill="#f6f0d8"/>
+    <path d="M190 290h20v168h-20Z" fill="#e71a0f"/>
+    <path d="M230 290h20v168h-20Z" fill="#e71a0f"/>
+    <path d="M270 290h20v168h-20Z" fill="#e71a0f"/>
+    <g fill="#fff6c8">
+      <circle cx="181" cy="276" r="22"/>
+      <circle cx="214" cy="268" r="27"/>
+      <circle cx="248" cy="269" r="25"/>
+      <circle cx="284" cy="276" r="22"/>
+      <circle cx="232" cy="245" r="23"/>
+    </g>
+  </g>
+  <g>
+    <path d="M470 276h96l-16 182h-64Z" fill="#d9e8ff"/>
+    <path d="M482 298h72l-10 128h-52Z" fill="#e71a0f"/>
+    <path d="M494 262h50l6 24h-62Z" fill="#f6f0d8"/>
+    <path d="M524 232h14l-8 42h-14Z" fill="#f6f0d8"/>
+  </g>
+  <g>
+    <path d="M640 310h94l28 148H612Z" fill="#f1c45b"/>
+    <circle cx="654" cy="354" r="16" fill="#33151a"/>
+    <circle cx="704" cy="352" r="16" fill="#33151a"/>
+    <circle cx="680" cy="400" r="18" fill="#33151a"/>
+  </g>
+  <g opacity=".72" stroke="#ffd36b" stroke-width="5" stroke-linecap="round">
+    <path d="M156 70h588"/>
+    <path d="M230 52h440"/>
+  </g>
+</svg>

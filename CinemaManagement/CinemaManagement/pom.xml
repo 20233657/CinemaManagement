@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.cinema</groupId>
+    <artifactId>CinemaManagement</artifactId>
+    <version>1.0.0</version>
+    <packaging>war</packaging>
+    <name>CinemaManagement</name>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+    </properties>
+
+    <!--
+        LƯU Ý QUAN TRỌNG:
+        Dự án này chạy trên GlassFish 6.x / 7.x (Jakarta EE 9+), dùng namespace jakarta.*
+        - GlassFish 6.x  -> Jakarta EE 9.1 -> Servlet 5.0 -> jakarta.servlet-api:5.0.0
+        - GlassFish 7.x  -> Jakarta EE 10  -> Servlet 6.0 -> jakarta.servlet-api:6.0.0
+        Mặc định bên dưới dùng bản 5.0.0 (tương thích cả GlassFish 6 lẫn 7).
+        Nếu bạn chắc chắn dùng GlassFish 7, có thể đổi lên 6.0.0 cho khớp tuyệt đối.
+        Server (GlassFish) đã có sẵn các thư viện này, nên khai báo scope=provided,
+        Maven KHÔNG đóng gói chúng vào file .war (đúng chuẩn triển khai lên server).
+    -->
+    <dependencies>
+        <!-- Jakarta Servlet API -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>5.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Jakarta JSTL API -->
+        <dependency>
+            <groupId>jakarta.servlet.jsp.jstl</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+            <version>2.0.0</version>
+        </dependency>
+        <!-- Jakarta JSTL Implementation (GlassFish Web profile) -->
+        <dependency>
+            <groupId>org.glassfish.web</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+            <version>2.0.0</version>
+        </dependency>
+
+        <!-- MySQL JDBC Driver -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>8.0.33</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>CinemaManagement</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

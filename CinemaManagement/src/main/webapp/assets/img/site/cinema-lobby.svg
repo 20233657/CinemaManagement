@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Modern cinema lobby">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#131722"/>
+      <stop offset=".55" stop-color="#1d1420"/>
+      <stop offset="1" stop-color="#3c1117"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#171a20"/>
+      <stop offset=".5" stop-color="#2a2424"/>
+      <stop offset="1" stop-color="#141820"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".1" r=".75">
+      <stop offset="0" stop-color="#ffd36b" stop-opacity=".48"/>
+      <stop offset=".45" stop-color="#e71a0f" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <rect width="1200" height="720" fill="url(#glow)"/>
+  <path d="M0 504c169-56 345-83 527-81 244 2 467 44 673 127v170H0Z" fill="url(#floor)"/>
+  <path d="M0 538c282-65 556-69 822-13 144 31 271 78 378 141v54H0Z" fill="#0d1016" opacity=".62"/>
+  <g opacity=".8">
+    <path d="M101 120h998v360H101Z" fill="#12151c" stroke="#4c2630" stroke-width="4"/>
+    <path d="M139 154h290v258H139Z" fill="#211925"/>
+    <path d="M455 154h290v258H455Z" fill="#211925"/>
+    <path d="M771 154h290v258H771Z" fill="#211925"/>
+    <path d="M158 176h252v144H158Z" fill="#2d3442"/>
+    <path d="M474 176h252v144H474Z" fill="#323042"/>
+    <path d="M790 176h252v144H790Z" fill="#312c3d"/>
+    <path d="M158 346h252v44H158Z" fill="#e2b755"/>
+    <path d="M474 346h252v44H474Z" fill="#e71a0f"/>
+    <path d="M790 346h252v44H790Z" fill="#e2b755"/>
+  </g>
+  <g filter="url(#soft)" opacity=".58">
+    <ellipse cx="244" cy="158" rx="118" ry="22" fill="#ffd36b"/>
+    <ellipse cx="600" cy="146" rx="170" ry="24" fill="#e71a0f"/>
+    <ellipse cx="944" cy="158" rx="118" ry="22" fill="#ffd36b"/>
+  </g>
+  <g fill="#07090d">
+    <path d="M150 480h132c21 0 38 17 38 38v110H112V518c0-21 17-38 38-38Z"/>
+    <path d="M874 470h176c25 0 45 20 45 45v121H829V515c0-25 20-45 45-45Z"/>
+  </g>
+  <g fill="#e71a0f">
+    <path d="M138 477h155c17 0 31 14 31 31v17H107v-17c0-17 14-31 31-31Z"/>
+    <path d="M860 466h204c20 0 37 17 37 37v18H823v-18c0-20 17-37 37-37Z"/>
+  </g>
+  <g opacity=".92">
+    <circle cx="236" cy="600" r="9" fill="#f4f0de"/>
+    <circle cx="257" cy="600" r="9" fill="#f4f0de"/>
+    <circle cx="278" cy="600" r="9" fill="#f4f0de"/>
+    <circle cx="927" cy="598" r="10" fill="#f4f0de"/>
+    <circle cx="951" cy="598" r="10" fill="#f4f0de"/>
+    <circle cx="975" cy="598" r="10" fill="#f4f0de"/>
+  </g>
+  <g stroke="#ffd36b" stroke-width="5" stroke-linecap="round" opacity=".72">
+    <path d="M214 92h774"/>
+    <path d="M254 112h694"/>
+    <path d="M320 132h560"/>
+  </g>
+  <g opacity=".3">
+    <path d="M392 482 552 188h96l160 294Z" fill="#fff"/>
+    <path d="M500 482 595 188h38l96 294Z" fill="#fff"/>
+  </g>
+</svg>
